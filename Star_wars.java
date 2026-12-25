@@ -1,12 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
-
 package star_wars;
 
 import java.util.Scanner;
-//import java.util.Arrays;
 
 /**                                      
  *     #########################################################################    
@@ -76,6 +70,10 @@ public class Star_wars {
         final int cantidad = 100;
 
 
+        // Modo profe : java Star_wars.java solucion
+        // Solo entonces se ensena la respuesta antes de preguntar
+        final boolean verSolucion = args.length > 0 && args[0].equalsIgnoreCase("solucion");
+        
         // Proceso 
         
         // Introducion 
@@ -224,7 +222,9 @@ public class Star_wars {
                         } // FOR para los sumatorios desde S1 hasta S2
                         
                         // SOLUCION - NIVEL 1
-                        System.out.println(sumas);
+                        if (verSolucion) {
+                            System.out.println(sumas);
+                        } // IF para ensenarla solo en modo profe
                         
                         
                         do {
@@ -305,7 +305,9 @@ public class Star_wars {
                         } // FOR para los productorios desde P1 hasta P2
 
                         // SOLUCION - NIVEL 2
-                        System.out.println(productos);
+                        if (verSolucion) {
+                            System.out.println(productos);
+                        } // IF para ensenarla solo en modo profe
                         
                         do {
                             verificar_tipo = true;
@@ -367,7 +369,7 @@ public class Star_wars {
                                 + "“La clave de acceso a los planos de la nave "
                                 + "es el factorial de N/10\n" + VERDE 
                                 + "(redondeando N hacia abajo), donde N es el nº"
-                                + " de niveles”.\n" + VERDE + "¿Cual es el nivel"
+                                + " de niveles”.\n" + VERDE + "¿Cuál es el nivel"
                                 + " correcto?" +  RESET);
                         
                         for (int productorio = 1; productorio <= N / 10; productorio++) {
@@ -375,7 +377,9 @@ public class Star_wars {
                         } // FOR para los productorios desde 1 hasta N
 
                         // SOLUCION - NIVEL 3
-                        System.out.println(productos);
+                        if (verSolucion) {
+                            System.out.println(productos);
+                        } // IF para ensenarla solo en modo profe
                         
                         do {
                             verificar_tipo = true;
@@ -458,7 +462,9 @@ public class Star_wars {
                         
 
                         // SOLUCION - NIVEL 4
-                        System.out.println(solucion);
+                        if (verSolucion) {
+                            System.out.println(solucion);
+                        } // IF para ensenarla solo en modo profe
                         
                         do {
                             verificar_tipo = true;
@@ -547,8 +553,10 @@ public class Star_wars {
                         // Sumamos las dos multiplicaciones
                         sumas = factorialM + factorialS;
                         
-                        // SOLUCION - NIVEL 4
-                        System.out.println(sumas);
+                        // SOLUCION - NIVEL 5
+                        if (verSolucion) {
+                            System.out.println(sumas);
+                        } // IF para ensenarla solo en modo profe
                         
                         do {
                             verificar_tipo = true;
@@ -625,13 +633,15 @@ public class Star_wars {
                 Explicacion :
 
                 Si el player muere ponemos un if cumpliedo con la condicion de 
-                que el tipo boolean de life es false y que el nivel no sea el 
-                numero 6 (El 6 representa ganar), po saltara el mensaje que 
-                perdiste
+                que el tipo boolean de life es false y que no haya ganado, 
+                saltara el mensaje que perdiste
+            
+                El nivel se suma al entrar en el switch, asi que al fallar el 
+                quinto ya vale 6, y al ganar vale 7
 
             */
             
-            if (!life && nivel <= 5) {
+            if (!life && nivel <= 6) {
                 System.out.println("\n" + AMARILLO + formato.repeat(cantidad));
                 System.out.println("\n" + ROJO +"Ese no era el código correcto… "
                         + "La misión ha sido un fracaso… :( :( :(\n" + ROJO 
@@ -657,6 +667,6 @@ public class Star_wars {
         System.out.println("\n" + AMARILLO + "Gracias por jugar :D");
 
         // Finalizacion
-        System.out.println("\n"+ ROJO + "=== FIN DEL PROGRAMA ===");
+        System.out.println("\n"+ ROJO + "=== FIN DEL PROGRAMA ===" + RESET);
     }
 }
